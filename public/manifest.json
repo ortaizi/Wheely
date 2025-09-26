@@ -1,0 +1,177 @@
+{
+  "name": "Rolly - נגישות לכולם",
+  "short_name": "Rolly",
+  "description": "פלטפורמת קהילתית למידע נגישות למשתמשי כיסאות גלגלים בישראל",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#008080",
+  "background_color": "#ffffff",
+  "lang": "he",
+  "dir": "rtl",
+  "scope": "/",
+  "id": "rolly-accessibility-app",
+  "categories": [
+    "accessibility",
+    "navigation",
+    "social",
+    "travel",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "מקומות נגישים בקרבתי",
+      "short_name": "מקומות קרובים",
+      "description": "מצא מקומות נגישים בסביבתך",
+      "url": "/?shortcut=nearby",
+      "icons": [
+        {
+          "src": "/icons/shortcut-nearby.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "דיווח על נגישות",
+      "short_name": "דיווח חדש",
+      "description": "דווח על מצב נגישות של מקום",
+      "url": "/reports/new?shortcut=report",
+      "icons": [
+        {
+          "src": "/icons/shortcut-report.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "הפרופיל שלי",
+      "short_name": "פרופיל",
+      "description": "צפה בפרופיל ובדיווחים שלך",
+      "url": "/profile?shortcut=profile",
+      "icons": [
+        {
+          "src": "/icons/shortcut-profile.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop-map.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "מפת נגישות עם סימוני מקומות"
+    },
+    {
+      "src": "/screenshots/mobile-map.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "תצוגת מפה במכשיר נייד"
+    },
+    {
+      "src": "/screenshots/place-details.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "פרטי מקום עם מידע נגישות"
+    },
+    {
+      "src": "/screenshots/report-form.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "טופס דיווח על נגישות"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "image",
+          "accept": ["image/jpeg", "image/png"]
+        }
+      ]
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "geo",
+      "url": "/?lat=%s&lng=%s"
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "prefer_related_applications": false
+}

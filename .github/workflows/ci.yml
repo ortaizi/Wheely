@@ -1,0 +1,379 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  NODE_VERSION: '18'
+  CACHE_NAME: 'rolly-ci-cache'
+
+jobs:
+  # Job 1: Code Quality and Static Analysis
+  code-quality:
+    name: Code Quality & Linting
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: ESLint Check
+        run: npm run lint
+
+      - name: TypeScript Check
+        run: npm run type-check
+
+      - name: Prettier Check
+        run: npx prettier --check "**/*.{js,jsx,ts,tsx,json,css,md}"
+
+      - name: Bundle Size Check
+        run: npm run performance:bundle-size
+
+  # Job 2: Unit and Integration Tests
+  test-unit:
+    name: Unit & Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Run Unit Tests
+        run: npm run test -- --coverage --reporter=verbose
+
+      - name: Upload Coverage Reports
+        uses: codecov/codecov-action@v3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          directory: ./coverage
+          fail_ci_if_error: true
+
+  # Job 3: Security Tests
+  test-security:
+    name: Security Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.TEST_SUPABASE_SERVICE_ROLE_KEY }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Start Test Server
+        run: npm start &
+        env:
+          PORT: 3000
+
+      - name: Wait for Server
+        run: npx wait-on http://localhost:3000/api/health --timeout 60000
+
+      - name: Run Security Tests
+        run: npm run test:security
+
+      - name: Security Audit
+        run: npm audit --audit-level=moderate
+
+  # Job 4: E2E Tests
+  test-e2e:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Build Application
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.TEST_MAPBOX_TOKEN }}
+
+      - name: Start Test Server
+        run: npm start &
+        env:
+          PORT: 3000
+
+      - name: Wait for Server
+        run: npx wait-on http://localhost:3000 --timeout 60000
+
+      - name: Run E2E Tests
+        run: npm run test:e2e
+
+      - name: Upload E2E Test Results
+        uses: actions/upload-artifact@v3
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+  # Job 5: Accessibility Tests
+  test-accessibility:
+    name: Accessibility Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Build Application
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.TEST_MAPBOX_TOKEN }}
+
+      - name: Start Test Server
+        run: npm start &
+        env:
+          PORT: 3000
+
+      - name: Wait for Server
+        run: npx wait-on http://localhost:3000 --timeout 60000
+
+      - name: Run Accessibility Tests
+        run: npm run test:a11y
+
+      - name: Upload Accessibility Report
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: accessibility-report
+          path: playwright-accessibility-report/
+          retention-days: 30
+
+  # Job 6: Performance Tests
+  test-performance:
+    name: Performance Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Build Application
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.TEST_MAPBOX_TOKEN }}
+
+      - name: Start Test Server
+        run: npm start &
+        env:
+          PORT: 3000
+
+      - name: Wait for Server
+        run: npx wait-on http://localhost:3000 --timeout 60000
+
+      - name: Run Lighthouse CI
+        run: npm run performance:lighthouse-ci
+
+      - name: Upload Lighthouse Report
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
+          retention-days: 30
+
+  # Job 7: Build Validation
+  build-validation:
+    name: Build Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [code-quality, test-unit]
+
+    strategy:
+      matrix:
+        environment: [staging, production]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Validate Environment Configuration
+        run: npm run validate:env:${{ matrix.environment }}
+
+      - name: Build for ${{ matrix.environment }}
+        run: npm run build:${{ matrix.environment }}
+        env:
+          # Use test secrets for build validation
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.TEST_MAPBOX_TOKEN }}
+
+      - name: Validate Build Output
+        run: |
+          if [ ! -d ".next" ]; then
+            echo "Build failed: .next directory not found"
+            exit 1
+          fi
+
+          if [ ! -f ".next/BUILD_ID" ]; then
+            echo "Build failed: BUILD_ID not found"
+            exit 1
+          fi
+
+          echo "Build validation successful for ${{ matrix.environment }}"
+
+  # Job 8: Constitutional Compliance Check
+  constitutional-compliance:
+    name: Constitutional Compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Constitutional Compliance Check
+        run: npm run monitoring:constitutional-check
+
+  # Final Job: CI Summary
+  ci-summary:
+    name: CI Summary
+    runs-on: ubuntu-latest
+    needs: [
+      code-quality,
+      test-unit,
+      test-security,
+      test-e2e,
+      test-accessibility,
+      test-performance,
+      build-validation,
+      constitutional-compliance
+    ]
+    if: always()
+
+    steps:
+      - name: Check Job Results
+        run: |
+          echo "CI Pipeline Summary:"
+          echo "===================="
+          echo "Code Quality: ${{ needs.code-quality.result }}"
+          echo "Unit Tests: ${{ needs.test-unit.result }}"
+          echo "Security Tests: ${{ needs.test-security.result }}"
+          echo "E2E Tests: ${{ needs.test-e2e.result }}"
+          echo "Accessibility Tests: ${{ needs.test-accessibility.result }}"
+          echo "Performance Tests: ${{ needs.test-performance.result }}"
+          echo "Build Validation: ${{ needs.build-validation.result }}"
+          echo "Constitutional Compliance: ${{ needs.constitutional-compliance.result }}"
+
+          # Determine overall status
+          if [[ "${{ needs.code-quality.result }}" == "success" &&
+                "${{ needs.test-unit.result }}" == "success" &&
+                "${{ needs.test-security.result }}" == "success" &&
+                "${{ needs.test-e2e.result }}" == "success" &&
+                "${{ needs.test-accessibility.result }}" == "success" &&
+                "${{ needs.test-performance.result }}" == "success" &&
+                "${{ needs.build-validation.result }}" == "success" &&
+                "${{ needs.constitutional-compliance.result }}" == "success" ]]; then
+            echo "✅ CI Pipeline: SUCCESS"
+            echo "Ready for deployment to staging"
+          else
+            echo "❌ CI Pipeline: FAILED"
+            echo "Deployment blocked until all checks pass"
+            exit 1
+          fi
+
+      - name: Notify Slack on Failure
+        if: failure()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: failure
+          text: "🚨 CI Pipeline failed for ${{ github.ref_name }}"
+          webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}

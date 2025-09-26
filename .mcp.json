@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+      ]
+    },
+    "markitdown": {
+      "command": "/Users/ortaizi/Desktop/spike1-1/markitdown/markitdown-env/bin/python",
+      "args": [
+        "-m",
+        "markitdown_mcp"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "ctx7sk-f5bfd500-4a7a-439e-83f2-9734dfedc9c9"
+      }
+    }
+  }
+}

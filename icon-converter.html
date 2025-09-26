@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolly Icon Converter</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 10px;
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        canvas {
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .size-label {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+        #download-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .download-btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            background: #20B2AA;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .download-btn:hover {
+            background: #1a9999;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rolly High-Quality Icons</h1>
+    <p>Professional app icons matching the original logo design</p>
+
+    <div id="icons-container"></div>
+
+    <div id="download-section">
+        <h3>Download Icons:</h3>
+        <div id="download-links"></div>
+    </div>
+
+    <script>
+        // High-quality icon generation
+        const iconSizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const tealColor = '#20B2AA';
+
+        function drawRollyIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 192; // Base scale
+
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+
+            // Enable high-quality rendering
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            // Background with subtle gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, size);
+            gradient.addColorStop(0, '#ffffff');
+            gradient.addColorStop(1, '#f8f9fa');
+            ctx.fillStyle = gradient;
+
+            // Rounded rectangle background
+            const cornerRadius = size * 0.167;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, cornerRadius);
+            ctx.fill();
+
+            // Add subtle inner shadow for depth
+            ctx.shadowColor = 'rgba(0,0,0,0.1)';
+            ctx.shadowBlur = 2 * scale;
+            ctx.shadowOffsetY = 1 * scale;
+
+            // Draw teal circle (dot)
+            const dotRadius = Math.max(3, 6 * scale);
+            const dotX = size * 0.25;
+            const dotY = size * 0.33;
+
+            ctx.fillStyle = tealColor;
+            ctx.beginPath();
+            ctx.arc(dotX, dotY, dotRadius, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Draw diagonal line with rounded caps
+            const lineWidth = Math.max(4, 8 * scale);
+            const lineStartX = size * 0.36;
+            const lineStartY = size * 0.44;
+            const lineEndX = size * 0.53;
+            const lineEndY = size * 0.27;
+
+            ctx.strokeStyle = tealColor;
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(lineStartX, lineStartY);
+            ctx.lineTo(lineEndX, lineEndY);
+            ctx.stroke();
+
+            // Reset shadow for text
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // Draw "rolly" text
+            const fontSize = Math.max(8, 16 * scale);
+            const textY = size * 0.75;
+
+            ctx.fillStyle = '#1a1a1a';
+            ctx.font = `600 ${fontSize}px system-ui, -apple-system, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('rolly', size / 2, textY);
+        }
+
+        // Generate all icons
+        const iconsContainer = document.getElementById('icons-container');
+        const downloadLinks = document.getElementById('download-links');
+
+        iconSizes.forEach(size => {
+            // Create canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+
+            // Draw icon
+            drawRollyIcon(canvas, size);
+
+            // Create container
+            const container = document.createElement('div');
+            container.className = 'icon-container';
+            container.appendChild(canvas);
+
+            const label = document.createElement('div');
+            label.className = 'size-label';
+            label.textContent = `${size}×${size}px`;
+            container.appendChild(label);
+
+            iconsContainer.appendChild(container);
+
+            // Create download link
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `icon-${size}x${size}.png`;
+                link.className = 'download-btn';
+                link.textContent = `${size}×${size}`;
+                downloadLinks.appendChild(link);
+            }, 'image/png');
+        });
+
+        // Also create favicon
+        const faviconCanvas = document.createElement('canvas');
+        faviconCanvas.width = 32;
+        faviconCanvas.height = 32;
+        drawRollyIcon(faviconCanvas, 32);
+
+        faviconCanvas.toBlob(blob => {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'favicon-32x32.png';
+            link.className = 'download-btn';
+            link.textContent = 'Favicon';
+            downloadLinks.appendChild(link);
+        }, 'image/png');
+
+        console.log('All high-quality Rolly icons generated successfully!');
+    </script>
+</body>
+</html>

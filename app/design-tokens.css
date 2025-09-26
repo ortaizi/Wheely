@@ -1,0 +1,134 @@
+/* AUTO-GENERATED CSS CUSTOM PROPERTIES */
+/* DO NOT EDIT MANUALLY - Generated from lib/design-system/tokens.js */
+
+:root {
+  /* Primary brand colors - NEW STYLE GUIDE (Teal Modern) */
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #008080;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+
+  /* Secondary/Accent - Golden Yellow */
+  --color-secondary-50: #fefce8;
+  --color-secondary-100: #fef9c3;
+  --color-secondary-200: #fef08a;
+  --color-secondary-300: #fde047;
+  --color-secondary-400: #facc15;
+  --color-secondary-500: #F1C40F;
+  --color-secondary-600: #ca8a04;
+  --color-secondary-700: #a16207;
+  --color-secondary-800: #854d0e;
+  --color-secondary-900: #713f12;
+
+  /* System colors */
+  --color-accent-50: #fef2f2;
+  --color-accent-100: #fee2e2;
+  --color-accent-200: #fecaca;
+  --color-accent-300: #fca5a5;
+  --color-accent-400: #f87171;
+  --color-accent-500: #ef4444;
+  --color-accent-600: #dc2626;
+  --color-accent-700: #b91c1c;
+  --color-accent-800: #991b1b;
+  --color-accent-900: #7f1d1d;
+
+  /* Accessibility status colors - NEW STYLE GUIDE */
+  --color-accessible-50: #f0fdf4;
+  --color-accessible-100: #dcfce7;
+  --color-accessible-200: #bbf7d0;
+  --color-accessible-300: #86efac;
+  --color-accessible-400: #4ade80;
+  --color-accessible-500: #2ECC71;
+  --color-accessible-600: #16a34a;
+  --color-accessible-700: #15803d;
+  --color-accessible-800: #166534;
+  --color-accessible-900: #14532d;
+
+  --color-partial-50: #fff7ed;
+  --color-partial-100: #ffedd5;
+  --color-partial-200: #fed7aa;
+  --color-partial-300: #fdba74;
+  --color-partial-400: #fb923c;
+  --color-partial-500: #FF7F50;
+  --color-partial-600: #ea580c;
+  --color-partial-700: #c2410c;
+  --color-partial-800: #9a3412;
+  --color-partial-900: #7c2d12;
+
+  --color-not-accessible-50: #fef2f2;
+  --color-not-accessible-100: #fee2e2;
+  --color-not-accessible-200: #fecaca;
+  --color-not-accessible-300: #fca5a5;
+  --color-not-accessible-400: #f87171;
+  --color-not-accessible-500: #E74C3C;
+  --color-not-accessible-600: #dc2626;
+  --color-not-accessible-700: #b91c1c;
+  --color-not-accessible-800: #991b1b;
+  --color-not-accessible-900: #7f1d1d;
+
+  /* Trust system colors */
+  --color-community-50: #f9fafb;
+  --color-community-100: #f3f4f6;
+  --color-community-200: #e5e7eb;
+  --color-community-300: #d1d5db;
+  --color-community-400: #9ca3af;
+  --color-community-500: #BDC3C7;
+  --color-community-600: #4b5563;
+  --color-community-700: #374151;
+  --color-community-800: #1f2937;
+  --color-community-900: #111827;
+
+  --color-verified-50: #eff6ff;
+  --color-verified-100: #dbeafe;
+  --color-verified-200: #bfdbfe;
+  --color-verified-300: #93c5fd;
+  --color-verified-400: #60a5fa;
+  --color-verified-500: #008080;
+  --color-verified-600: #0d9488;
+  --color-verified-700: #0f766e;
+  --color-verified-800: #115e59;
+  --color-verified-900: #134e4a;
+
+  /* Neutral colors from NEW STYLE GUIDE */
+  --color-neutral-background: #F9FAFB;
+  --color-neutral-surface: #FFFFFF;
+  --color-neutral-text-primary: #2C3E50;
+  --color-neutral-text-secondary: #BDC3C7;
+  --color-neutral-borders: #BDC3C7;
+}
+
+/* Legacy variable mappings for backward compatibility */
+:root {
+  /* Primary brand colors - NEW STYLE GUIDE (Teal Modern) */
+  --modern-blue: var(--color-primary-500);        /* Primary: Teal Modern */
+  --professional-teal: var(--color-primary-500);  /* Updated to match new primary */
+  --clean-coral: var(--color-accent-500);         /* System red for errors */
+  --golden-yellow: var(--color-secondary-500);    /* Golden Yellow accent */
+
+  /* Status indicator colors - NEW STYLE GUIDE */
+  --success-color: var(--color-accessible-500);      /* Emerald Green */
+  --warning-color: var(--color-partial-500);      /* Coral Orange */
+  --error-color: var(--color-not-accessible-500);    /* Crimson Red */
+
+  /* Legacy accessibility colors (for backward compatibility) */
+  --accessible-color: var(--color-accessible-500);  /* Emerald Green */
+  --partial-color: var(--color-partial-500);     /* Coral Orange */
+  --not-accessible-color: var(--color-not-accessible-500); /* Crimson Red */
+
+  /* Trust system colors */
+  --community-color: var(--color-community-500);  /* Cool Gray */
+  --verified-color: var(--color-verified-500);    /* Teal Modern */
+
+  /* Neutral colors from NEW STYLE GUIDE - exact specification */
+  --background: var(--color-neutral-background);     /* Background Gray */
+  --surface: var(--color-neutral-surface);        /* White */
+  --text-primary: var(--color-neutral-text-primary);   /* Dark Charcoal */
+  --text-secondary: var(--color-neutral-text-secondary); /* Cool Gray */
+  --borders: var(--color-neutral-borders);        /* Cool Gray */
+}

@@ -1,0 +1,335 @@
+{
+  "app": {
+    "name": "Rolly",
+    "tagline": "נגישות בכיסוי צפוי",
+    "description": "פלטפורמת קהילה לדיווח ומעקב אחר נגישות למקומות ציבוריים במכרח כיסא גלגלים"
+  },
+  "common": {
+    "loading": "טוען...",
+    "error": "שגיאה",
+    "success": "הצלחה",
+    "cancel": "ביטול",
+    "submit": "שלח",
+    "save": "שמור",
+    "delete": "מחק",
+    "edit": "ערוך",
+    "close": "סגור",
+    "back": "חזור",
+    "next": "הבא",
+    "previous": "הקודם",
+    "yes": "כן",
+    "no": "לא",
+    "confirm": "אשר",
+    "retry": "נסה שוב",
+    "optional": "אופציונלי",
+    "required": "חובה",
+    "all": "הכל",
+    "none": "ללא",
+    "more": "עוד",
+    "less": "פחות",
+    "show_more": "הצג עוד",
+    "show_less": "הצג פחות",
+    "search": "חיפוש",
+    "filter": "סנן",
+    "clear": "נקה",
+    "clear_all": "נקה הכל"
+  },
+  "navigation": {
+    "home": "בית",
+    "map": "מפה",
+    "profile": "פרופיל",
+    "reports": "דיווחים",
+    "settings": "הגדרות",
+    "help": "עזרה",
+    "about": "אודות"
+  },
+  "welcome": {
+    "title": "ברוכים הבאים ל-Rolly",
+    "subtitle": "פלטפורמת קהילה לדיווח ומעקב אחר נגישות למקומות ציבוריים",
+    "map_placeholder_title": "המפה תטען כאן בקרוב",
+    "map_placeholder_description": "זהו מקום ההחזקה לממשק המפה של Rolly. הפיתוח של תכונות המפה, דיווח נגישות, וממשק משתמש יימשך בשלבים הבאים."
+  },
+  "accessibility": {
+    "status": {
+      "accessible": "נגיש במלואו",
+      "partial": "נגיש חלקית",
+      "not_accessible": "לא נגיש",
+      "unknown": "לא ידוע"
+    },
+    "descriptions": {
+      "accessible": "המקום נגיש לכסא גלגלים",
+      "partial": "יש מגבלות נגישות מסוימות",
+      "not_accessible": "המקום לא נגיש לכסא גלגלים"
+    },
+    "confidence": {
+      "high": "אמינות גבוהה",
+      "medium": "אמינות בינונית",
+      "low": "אמינות נמוכה",
+      "score": "ציון אמינות"
+    },
+    "features": {
+      "entrance_accessible": "כניסה נגישה",
+      "toilet_accessible": "שירותים נגישים",
+      "parking_accessible": "חניה נגישה",
+      "elevator_available": "מעלית זמינה",
+      "ramp_available": "רמפה זמינה",
+      "braille_signage": "שילוט ברייל",
+      "audio_assistance": "סיוע קולי"
+    }
+  },
+  "map": {
+    "title": "מפת נגישות",
+    "aria_label": "מפת נגישות אינטרקטיבית",
+    "loading_places": "טוען מקומות נגישים...",
+    "places_found": "נמצאו {{count}} מקומות נגישים באזור",
+    "no_places_found": "לא נמצאו מקומות באזור זה",
+    "legend": {
+      "title": "סמלי נגישות",
+      "accessible": "נגיש במלואו",
+      "partial": "נגיש חלקית",
+      "not_accessible": "לא נגיש"
+    },
+    "controls": {
+      "zoom_in": "הגדל",
+      "zoom_out": "הקטן",
+      "locate_me": "מצא אותי",
+      "reset_view": "איפוס תצוגה"
+    },
+    "errors": {
+      "load_failed": "שגיאה בטעינת המפה",
+      "location_denied": "הגישה למיקום נדחתה",
+      "location_unavailable": "המיקום אינו זמין"
+    }
+  },
+  "places": {
+    "details": {
+      "title": "פרטי מקום",
+      "address": "כתובת",
+      "distance": "מרחק",
+      "updated": "עודכן לאחרונה",
+      "confidence": "רמת אמינות",
+      "category": "קטגוריה",
+      "reports_count": "{{count}} דיווחים",
+      "photos_count": "{{count}} תמונות",
+      "recent_activity": "{{count}} דיווחים ב-30 הימים האחרונים"
+    },
+    "distance": {
+      "meters": "{{distance}} מטר",
+      "kilometers": "{{distance}} ק\"מ",
+      "less_than_100m": "פחות מ-100 מטר"
+    },
+    "categories": {
+      "all": "כל הקטגוריות",
+      "cafe": "בית קפה",
+      "restaurant": "מסעדה",
+      "hospital": "בית חולים",
+      "library": "ספרייה",
+      "train_station": "תחנת רכבת",
+      "shopping_center": "מרכז קניות",
+      "park": "פארק",
+      "school": "בית ספר",
+      "office": "משרד",
+      "hotel": "מלון",
+      "pharmacy": "בית מרקחת"
+    }
+  },
+  "reports": {
+    "title": "דיווח נגישות",
+    "submit": "שלח דיווח",
+    "status_label": "סטטוס נגישות",
+    "note_label": "הערות נוספות",
+    "note_placeholder": "תוכל להוסיף פרטים נוספים על הנגישות במקום...",
+    "photo_label": "תמונה",
+    "photo_upload": "לחץ להוספת תמונה",
+    "photo_description_he": "תיאור התמונה בעברית",
+    "photo_description_en": "Photo description in English",
+    "photo_description_placeholder_he": "תאר את מה שנראה בתמונה...",
+    "photo_description_placeholder_en": "Describe what is shown in the photo...",
+    "character_count": "{{current}}/{{max}} תווים",
+    "submitting": "שולח...",
+    "success": {
+      "title": "תודה רבה!",
+      "message": "הדיווח שלך עוזר לקהילה למצוא מקומות נגישים",
+      "saved": "הדיווח נשמר והנתונים יעודכנו בזמן אמת במפה"
+    },
+    "sections": {
+      "basic_info": "מידע בסיסי",
+      "recent_reports": "דיווחים אחרונים",
+      "photos": "תמונות",
+      "accessibility_features": "תכונות נגישות"
+    },
+    "recent": {
+      "empty": "אין דיווחים זמינים עדיין",
+      "be_first": "היה הראשון לדווח על המקום הזה!"
+    },
+    "photos": {
+      "empty": "אין תמונות זמינות",
+      "add_help": "הוסף תמונה כדי לעזור לאחרים"
+    },
+    "features": {
+      "empty": "מידע על תכונות נגישות לא זמין",
+      "report_help": "דווח על תכונות שמצאת במקום",
+      "available": "תכונות נגישות זמינות:"
+    },
+    "call_to_action": "דווח על שינוי נגישות",
+    "help_community": "עזור לקהילה עם מידע מעודכן על נגישות המקום"
+  },
+  "filters": {
+    "title": "מסננים",
+    "clear_all": "נקה הכל",
+    "accessibility_status": "סטטוס נגישות",
+    "place_category": "קטגוריית מקום",
+    "advanced": "מסננים מתקדמים",
+    "verified_only": "רק דיווחים מאומתים",
+    "high_confidence_only": "רק מקומות עם אמינות גבוהה",
+    "loading": "טוען מסננים",
+    "clear_filters": "נקה את כל המסננים"
+  },
+  "trust": {
+    "badges": {
+      "community": "קהילה",
+      "verified": "מאומת"
+    },
+    "labels": {
+      "community": "דיווח קהילתי",
+      "verified": "מאומת רשמית"
+    },
+    "confidence": {
+      "low_warning": "בטחון נמוך - נדרש אימות",
+      "percentage": "{{score}}% אמינות"
+    }
+  },
+  "photos": {
+    "upload": {
+      "title": "העלאת תמונה",
+      "drop_zone": "גרור תמונה לכאן או לחץ לבחירה",
+      "file_requirements": "JPEG, PNG עד {{maxSize}}MB",
+      "preview": "תצוגה מקדימה",
+      "uploading": "מעלה תמונה...",
+      "upload_progress": "{{progress}}% הועלה"
+    },
+    "alt_text": {
+      "required_he": "תיאור התמונה בעברית נדרש",
+      "required_en": "תיאור התמונה באנגלית נדרש",
+      "too_long": "טקסט תיאור לא יכול להיות ארוך מ-{{maxLength}} תווים"
+    }
+  },
+  "auth": {
+    "sign_in": "התחבר",
+    "sign_out": "התנתק",
+    "sign_up": "הרשם",
+    "profile": "פרופיל",
+    "authentication_required": "נדרשת התחברות",
+    "access_denied": "הגישה נדחתה"
+  },
+  "errors": {
+    "generic": "אירעה שגיאה לא צפויה",
+    "network": "שגיאת רשת - בדוק את החיבור לאינטרנט",
+    "server": "שגיאת שרת - נסה שוב מאוחר יותר",
+    "validation": "שגיאה בנתונים",
+    "not_found": "הפריט לא נמצא",
+    "unauthorized": "אין הרשאה לפעולה זו",
+    "rate_limit": "חרגת ממגבלת הקצב - נסה שוב מאוחר יותר",
+    "offline": "אין חיבור לאינטרנט",
+    "location_permission": "נדרשת הרשאה למיקום כדי להשתמש בתכונה זו",
+    "photo_upload": {
+      "file_too_large": "קובץ התמונה גדול מדי",
+      "invalid_format": "פורמט התמונה לא נתמך",
+      "upload_failed": "העלאת התמונה נכשלה"
+    },
+    "map": {
+      "load_failed": "שגיאה בטעינת המפה",
+      "places_load_failed": "שגיאה בטעינת המקומות"
+    },
+    "report": {
+      "submission_failed": "שליחת הדיווח נכשלה",
+      "already_reported": "דיווח כבר נשלח היום עבור מקום זה",
+      "place_not_found": "המקום לא נמצא"
+    }
+  },
+  "validation": {
+    "required": "שדה חובה",
+    "invalid_email": "כתובת אימייל לא תקינה",
+    "min_length": "צריך להיות לפחות {{min}} תווים",
+    "max_length": "לא יכול להיות יותר מ-{{max}} תווים",
+    "invalid_format": "פורמט לא תקין",
+    "status_required": "יש לבחור סטטוס נגישות",
+    "note_too_long": "הערה לא יכולה להיות ארוכה מ-{{max}} תווים"
+  },
+  "offline": {
+    "indicator": "מצב לא מקוון",
+    "queue": {
+      "title": "בתור לשליחה",
+      "items": "{{count}} פריטים בתור",
+      "syncing": "מסנכרן...",
+      "sync_failed": "סנכרון נכשל",
+      "sync_success": "סונכרן בהצלחה"
+    },
+    "notice": "הדיווח יישמר גם במצב לא מקוון וייספק אוטומטית"
+  },
+  "pwa": {
+    "install": {
+      "prompt": "התקן את Rolly",
+      "title": "התקן את האפליקציה",
+      "description": "התקן את Rolly למכשיר שלך לחוויה מתקדמת יותר",
+      "install_button": "התקן",
+      "later": "אולי מאוחר יותר"
+    },
+    "update": {
+      "available": "עדכון זמין",
+      "reload": "טען מחדש",
+      "installing": "מתקין עדכון..."
+    }
+  },
+  "accessibility_labels": {
+    "map_controls": "פקדי מפה",
+    "accessibility_pin": "סיכת נגישות",
+    "place_marker": "סמן מקום",
+    "filter_controls": "פקדי סינון",
+    "trust_badge": "תג אמינות",
+    "confidence_score": "ציון אמינות",
+    "distance_indicator": "מחוון מרחק",
+    "photo_gallery": "גלריית תמונות",
+    "report_form": "טופס דיווח",
+    "accessibility_status": "סטטוס נגישות"
+  },
+  "aria": {
+    "loading": "טוען תוכן",
+    "error_alert": "התראת שגיאה",
+    "success_alert": "התראת הצלחה",
+    "navigation_menu": "תפריט ניווט",
+    "main_content": "תוכן ראשי",
+    "sidebar": "סרגל צד",
+    "modal": "חלון מודלי",
+    "dropdown": "תפריט נפתח",
+    "tab_panel": "לוח כרטיסיות",
+    "search_results": "תוצאות חיפוש",
+    "pagination": "עימוד",
+    "breadcrumb": "ניווט פירורי לחם"
+  },
+  "time": {
+    "now": "עכשיו",
+    "minutes_ago": "לפני {{count}} דקות",
+    "hours_ago": "לפני {{count}} שעות",
+    "days_ago": "לפני {{count}} ימים",
+    "weeks_ago": "לפני {{count}} שבועות",
+    "months_ago": "לפני {{count}} חודשים",
+    "years_ago": "לפני {{count}} שנים"
+  },
+  "api_messages": {
+    "report_success": "תודה! הדיווח שלך עוזר לקהילה",
+    "rate_limit_exceeded": "דיווח כבר נשלח היום עבור מקום זה",
+    "authentication_required": "נדרשת התחברות",
+    "validation_error": "נתונים לא תקינים",
+    "place_not_found": "המקום לא נמצא",
+    "submission_failed": "שליחת הדיווח נכשלה",
+    "unauthorized": "אין הרשאה למשתמש",
+    "internal_error": "שגיאה פנימית בשרת"
+  },
+  "meta": {
+    "description": "פלטפורמת קהילה לדיווח ומעקב אחר נגישות למקומות ציבוריים בישראל למשתמשי כיסא גלגלים",
+    "keywords": "נגישות, כיסא גלגלים, ישראל, מקומות נגישים, דיווח קהילתי, מפה",
+    "og_title": "Rolly - נגישות בכיסוי צפוי",
+    "og_description": "גלה מקומות נגישים בקרבתך ועזור לקהילה עם דיווחים על נגישות"
+  }
+}

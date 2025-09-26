@@ -1,0 +1,623 @@
+@import './design-tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shadcn/UI CSS Variables */
+@layer base {
+  :root {
+    /* Shadcn/ui theme variables - mapped to our design tokens */
+    --background: var(--color-neutral-background);
+    --foreground: var(--color-neutral-text-primary);
+    --card: var(--color-neutral-surface);
+    --card-foreground: var(--color-neutral-text-primary);
+    --popover: var(--color-neutral-surface);
+    --popover-foreground: var(--color-neutral-text-primary);
+    --primary: var(--color-primary-500);
+    --primary-foreground: #ffffff;
+    --secondary: var(--color-secondary-500);
+    --secondary-foreground: #ffffff;
+    --muted: var(--color-neutral-borders);
+    --muted-foreground: var(--color-neutral-text-secondary);
+    --accent: var(--color-accent-500);
+    --accent-foreground: #ffffff;
+    --destructive: var(--color-accent-500);
+    --destructive-foreground: #ffffff;
+    --border: var(--color-neutral-borders);
+    --input: var(--color-neutral-borders);
+    --ring: var(--color-primary-500);
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card: #0a0a0a;
+    --card-foreground: #fafafa;
+    --popover: #0a0a0a;
+    --popover-foreground: #fafafa;
+    --primary: var(--color-primary-400);
+    --primary-foreground: #0a0a0a;
+    --secondary: var(--color-secondary-400);
+    --secondary-foreground: #0a0a0a;
+    --muted: #262626;
+    --muted-foreground: #a3a3a3;
+    --accent: var(--color-accent-400);
+    --accent-foreground: #0a0a0a;
+    --destructive: var(--color-accent-400);
+    --destructive-foreground: #fafafa;
+    --border: #262626;
+    --input: #262626;
+    --ring: var(--color-primary-400);
+  }
+}
+
+html {
+  font-family: var(--font-heebo), var(--font-noto-hebrew), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[dir="rtl"] {
+  text-align: start;
+}
+
+/* Base layer improvements */
+@layer base {
+  /* Hebrew typography optimization */
+  body {
+    font-family: var(--font-heebo), var(--font-noto-hebrew), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5; /* Updated to match style guide */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px; /* Body: 16px as per style guide */
+  }
+
+  /* Logical properties defaults */
+  .container {
+    padding-inline: 1rem;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-secondary-500),
+      0 0 0 4px rgba(8, 145, 178, 0.2);
+    border-radius: 2px;
+  }
+
+  /* Enhanced focus for high contrast */
+  @media (prefers-contrast: high) {
+    *:focus-visible {
+      box-shadow:
+        0 0 0 3px #ffffff,
+        0 0 0 6px #000000;
+    }
+  }
+
+  /* Touch targets for motor accessibility */
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="link"] {
+    min-height: 48px;
+    min-width: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    :root {
+      --color-accessible-500: #000000;
+      --color-partial-500: #000000;
+      --color-not-accessible-500: #000000;
+      --color-community-500: #000000;
+      --color-verified-500: #000000;
+
+      /* Legacy variables */
+      --accessible-color: #000000;
+      --partial-color: #000000;
+      --not-accessible-color: #000000;
+      --community-color: #000000;
+      --verified-color: #000000;
+    }
+
+    /* Enhanced contrast for accessibility pins */
+    .accessibility-pin {
+      border: 3px solid currentColor;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px currentColor;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /* Disable hover animations for reduced motion */
+    .hover\:scale-105:hover,
+    .hover\:-translate-y-1:hover {
+      transform: none !important;
+    }
+
+    /* Disable page transitions */
+    .page-transition,
+    .slide-in-right,
+    .slide-in-left,
+    .scale-in {
+      animation: none !important;
+    }
+  }
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 768px) {
+    /* Increase touch targets on mobile */
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="link"] {
+      min-height: 56px; /* Larger than 48px for mobile */
+      min-width: 56px;
+    }
+
+    /* Optimize text sizes for mobile */
+    body {
+      font-size: 18px; /* Slightly larger for mobile readability */
+    }
+
+    .text-h1 {
+      font-size: 28px; /* Smaller H1 for mobile */
+    }
+
+    .text-h2 {
+      font-size: 22px; /* Smaller H2 for mobile */
+    }
+
+    /* Better spacing for mobile */
+    .container {
+      padding-inline: 0.75rem;
+    }
+
+    /* Mobile-friendly animations */
+    .hover\:scale-105:hover {
+      transform: scale(1.02); /* Less dramatic scaling on mobile */
+    }
+
+    .hover\:-translate-y-1:hover {
+      transform: translateY(-2px); /* Reduce movement */
+    }
+  }
+
+  /* iOS Safari specific fixes */
+  @supports (-webkit-touch-callout: none) {
+    /* Prevent zoom on double-tap */
+    button,
+    a,
+    input {
+      touch-action: manipulation;
+    }
+
+    /* Fix iOS Safari viewport issues */
+    body {
+      -webkit-text-size-adjust: 100%;
+    }
+  }
+}
+
+/* Component layer for reusable patterns */
+@layer components {
+
+  /* Neutral color utilities */
+  .bg-neutral-surface {
+    background-color: var(--color-neutral-surface);
+  }
+
+  .bg-neutral-background {
+    background-color: var(--color-neutral-background);
+  }
+
+  .bg-neutral-borders {
+    background-color: var(--color-neutral-borders);
+  }
+
+  .text-neutral-text-primary {
+    color: var(--color-neutral-text-primary);
+  }
+
+  .text-neutral-text-secondary {
+    color: var(--color-neutral-text-secondary);
+  }
+
+  .border-neutral-borders {
+    border-color: var(--color-neutral-borders);
+  }
+
+  .border-neutral-text-secondary {
+    border-color: var(--color-neutral-text-secondary);
+  }
+
+  .hover\:bg-neutral-background:hover {
+    background-color: var(--color-neutral-background);
+  }
+
+  .hover\:text-neutral-text-primary:hover {
+    color: var(--color-neutral-text-primary);
+  }
+
+  .hover\:border-neutral-text-secondary:hover {
+    border-color: var(--color-neutral-text-secondary);
+  }
+
+  /* Primary color utilities */
+  .text-primary-500 {
+    color: var(--color-primary-500);
+  }
+
+  .bg-primary-500 {
+    background-color: var(--color-primary-500);
+  }
+
+  .bg-primary-50 {
+    background-color: var(--color-primary-50);
+  }
+
+  .bg-primary-100 {
+    background-color: var(--color-primary-100);
+  }
+
+  .text-primary-600 {
+    color: var(--color-primary-600);
+  }
+
+  .border-primary-200 {
+    border-color: var(--color-primary-200);
+  }
+
+  .border-primary-500 {
+    border-color: var(--color-primary-500);
+  }
+
+  .focus\:border-primary-500:focus {
+    border-color: var(--color-primary-500);
+  }
+
+  .focus\:ring-primary-100:focus {
+    --tw-ring-color: var(--color-primary-100);
+  }
+
+  .focus\:ring-primary-500:focus {
+    --tw-ring-color: var(--color-primary-500);
+  }
+
+  .ring-primary-500 {
+    --tw-ring-color: var(--color-primary-500);
+  }
+
+  /* Accessibility color utilities */
+  .bg-accessible-500 {
+    background-color: var(--color-accessible-500);
+  }
+
+  .bg-accessible-600 {
+    background-color: var(--color-accessible-600);
+  }
+
+  .bg-accessible-100 {
+    background-color: var(--color-accessible-100);
+  }
+
+  .hover\:bg-accessible-600:hover {
+    background-color: var(--color-accessible-600);
+  }
+
+  .focus\:ring-accessible-100:focus {
+    --tw-ring-color: var(--color-accessible-100);
+  }
+
+  .bg-partial-500 {
+    background-color: var(--color-partial-500);
+  }
+
+  /* Min height and width touch targets */
+  .min-h-touch {
+    min-height: 48px;
+  }
+
+  .min-w-touch {
+    min-width: 48px;
+  }
+
+  /* Accessibility pin components */
+  .accessibility-pin {
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .pin-accessible {
+    background-color: var(--accessible-color);
+    color: white;
+  }
+
+  .pin-partial {
+    background-color: var(--partial-color);
+    color: white;
+  }
+
+  .pin-not-accessible {
+    background-color: var(--not-accessible-color);
+    color: white;
+  }
+
+  /* Trust badges */
+  .trust-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+  }
+
+  .badge-community {
+    background-color: var(--community-color);
+    color: white;
+  }
+
+  .badge-verified {
+    background-color: var(--verified-color);
+    color: white;
+  }
+
+  /* Hebrew text optimization */
+  .hebrew-text {
+    font-family: var(--font-heebo), var(--font-noto-hebrew), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5; /* Updated to match style guide */
+    text-align: start;
+    word-spacing: 0.1em;
+    font-size: 16px; /* Body text default */
+  }
+
+  /* Loading states */
+  .loading-skeleton {
+    background-color: var(--borders);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    border-radius: 0.25rem;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .5;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Page transition animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInFromRight {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Card components with RTL support */
+  .card {
+    background-color: var(--surface);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    border-inline-start: 4px solid transparent;
+    color: var(--text-primary);
+  }
+
+  .card-accessible {
+    border-inline-start-color: var(--accessible-color);
+  }
+
+  .card-partial {
+    border-inline-start-color: var(--partial-color);
+  }
+
+  .card-not-accessible {
+    border-inline-start-color: var(--not-accessible-color);
+  }
+}
+
+/* Utility layer for specific overrides */
+@layer utilities {
+  /* Screen reader only content */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Force RTL direction for specific elements */
+  .force-rtl {
+    direction: rtl;
+    text-align: start;
+  }
+
+  /* Force LTR direction for specific elements (e.g., coordinates) */
+  .force-ltr {
+    direction: ltr;
+    text-align: start;
+  }
+
+  /* Touch-friendly button sizing */
+  .btn-touch {
+    min-height: 48px;
+    min-width: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* High contrast utilities */
+  .high-contrast-border {
+    border: 2px solid currentColor;
+  }
+
+  /* Custom focus ring for accessibility */
+  .focus-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-secondary-500), 0 0 0 4px rgba(8, 145, 178, 0.2);
+  }
+
+  /* High contrast focus ring */
+  @media (prefers-contrast: high) {
+    .focus-ring:focus-visible {
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #000000;
+    }
+  }
+
+  /* Page transition utilities */
+  .page-transition {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .slide-in-right {
+    animation: slideInFromRight 0.4s ease-out forwards;
+  }
+
+  .slide-in-left {
+    animation: slideInFromLeft 0.4s ease-out forwards;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+
+  .stagger-children > * {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 400ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 500ms; }
+
+  /* Triangle clip-path for partial accessibility markers */
+  .clip-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+
+  /* Accessibility marker shapes */
+  .marker-circle {
+    border-radius: 50%;
+  }
+
+  .marker-square {
+    border-radius: 0;
+  }
+
+  .marker-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+
+  /* Typography scale utilities (style guide compliant) */
+  .text-h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .text-h2 {
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  .text-h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .text-body {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .text-secondary-body {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+
+  /* Essential dynamic classes are now managed in tailwind.config.js safelist */
+}

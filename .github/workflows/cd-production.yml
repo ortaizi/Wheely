@@ -1,0 +1,444 @@
+name: CD - Production Deployment
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to deploy'
+        required: true
+        type: string
+      skip_staging_validation:
+        description: 'Skip staging validation'
+        required: false
+        default: false
+        type: boolean
+
+env:
+  NODE_VERSION: '18'
+  PRODUCTION_URL: 'https://rolly.co.il'
+
+jobs:
+  # Pre-production validation
+  pre-production-validation:
+    name: Pre-production Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    outputs:
+      deploy-ready: ${{ steps.validation.outputs.ready }}
+      staging-validated: ${{ steps.staging-check.outputs.validated }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.release_tag || github.event.release.tag_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Validate Production Readiness
+        id: validation
+        run: |
+          echo "🔍 Validating production readiness..."
+
+          # Check we're on the main branch or a release tag
+          current_ref="${{ github.event.inputs.release_tag || github.event.release.tag_name }}"
+          if [[ ! "$current_ref" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] && [[ "${{ github.ref_name }}" != "main" ]]; then
+            echo "❌ Production deployments must be from main branch or valid release tags"
+            exit 1
+          fi
+
+          # Constitutional compliance check
+          npm run monitoring:constitutional-check
+
+          # Environment validation
+          npm run validate:env:production
+
+          # Build validation
+          npm run build:production
+
+          # Security validation
+          npm run test:security
+
+          # Performance validation
+          npm run test:performance
+
+          echo "ready=true" >> $GITHUB_OUTPUT
+
+      - name: Validate Staging Deployment
+        id: staging-check
+        if: github.event.inputs.skip_staging_validation != 'true'
+        run: |
+          echo "🔍 Validating staging deployment..."
+
+          # Check if staging is healthy
+          staging_url="https://staging.rolly.co.il"
+          if curl -f -s "$staging_url/api/health" > /dev/null; then
+            echo "✅ Staging environment is healthy"
+            echo "validated=true" >> $GITHUB_OUTPUT
+          else
+            echo "❌ Staging environment is not healthy"
+            echo "validated=false" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
+      - name: Skip Staging Validation
+        if: github.event.inputs.skip_staging_validation == 'true'
+        run: |
+          echo "⚠️ Skipping staging validation (manual override)"
+          echo "validated=true" >> $GITHUB_OUTPUT
+
+  # Production deployment approval
+  production-approval:
+    name: Production Deployment Approval
+    runs-on: ubuntu-latest
+    needs: pre-production-validation
+    if: needs.pre-production-validation.outputs.deploy-ready == 'true'
+    timeout-minutes: 60
+
+    environment:
+      name: production-approval
+
+    steps:
+      - name: Manual Approval Required
+        run: |
+          echo "🔒 Production deployment requires manual approval"
+          echo "Release: ${{ github.event.inputs.release_tag || github.event.release.tag_name }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Staging validated: ${{ needs.pre-production-validation.outputs.staging-validated }}"
+
+  # Production backup
+  production-backup:
+    name: Production Backup
+    runs-on: ubuntu-latest
+    needs: production-approval
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.8.0
+        with:
+          ssh-private-key: ${{ secrets.PRODUCTION_SSH_KEY }}
+
+      - name: Create Production Backup
+        run: |
+          echo "💾 Creating production backup..."
+
+          # SSH to production server and create backup
+          ssh -o StrictHostKeyChecking=no ${{ secrets.PRODUCTION_SERVER }} << 'EOF'
+            cd /opt/rolly
+
+            # Create backup directory
+            backup_dir="./backups/production-backup-$(date +%Y%m%d_%H%M%S)"
+            mkdir -p "$backup_dir"
+
+            # Backup Docker volumes
+            if docker volume ls | grep -q "redis-production-data"; then
+              docker run --rm \
+                -v redis-production-data:/data:ro \
+                -v "$(pwd)/$backup_dir":/backup \
+                alpine tar czf /backup/redis-data.tar.gz -C /data .
+            fi
+
+            # Backup application logs
+            if [ -d "./logs" ]; then
+              cp -r ./logs "$backup_dir/logs"
+            fi
+
+            # Create backup manifest
+            cat > "$backup_dir/manifest.json" << MANIFEST
+          {
+            "backup_timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "environment": "production",
+            "git_commit": "${{ github.sha }}",
+            "release_tag": "${{ github.event.inputs.release_tag || github.event.release.tag_name }}",
+            "backup_path": "$backup_dir"
+          }
+          MANIFEST
+
+            echo "✅ Production backup completed: $backup_dir"
+          EOF
+
+  # Deploy to production
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: [production-approval, production-backup]
+    timeout-minutes: 45
+
+    environment:
+      name: production
+      url: ${{ env.PRODUCTION_URL }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.release_tag || github.event.release.tag_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.8.0
+        with:
+          ssh-private-key: ${{ secrets.PRODUCTION_SSH_KEY }}
+
+      - name: Deploy to Production Server
+        run: |
+          echo "🚀 Deploying to production..."
+
+          # Copy deployment files to production server
+          scp -o StrictHostKeyChecking=no -r \
+            deploy/ \
+            scripts/ \
+            Dockerfile \
+            package.json \
+            package-lock.json \
+            ${{ secrets.PRODUCTION_SERVER }}:/opt/rolly/
+
+          # SSH to production server and deploy
+          ssh -o StrictHostKeyChecking=no ${{ secrets.PRODUCTION_SERVER }} << 'EOF'
+            cd /opt/rolly
+
+            # Set environment variables
+            export PRODUCTION_SUPABASE_URL="${{ secrets.PRODUCTION_SUPABASE_URL }}"
+            export PRODUCTION_SUPABASE_ANON_KEY="${{ secrets.PRODUCTION_SUPABASE_ANON_KEY }}"
+            export PRODUCTION_SUPABASE_SERVICE_ROLE_KEY="${{ secrets.PRODUCTION_SUPABASE_SERVICE_ROLE_KEY }}"
+            export PRODUCTION_MAPBOX_TOKEN="${{ secrets.PRODUCTION_MAPBOX_TOKEN }}"
+            export PRODUCTION_NEXTAUTH_SECRET="${{ secrets.PRODUCTION_NEXTAUTH_SECRET }}"
+            export PRODUCTION_NEXTAUTH_URL="${{ env.PRODUCTION_URL }}"
+            export PRODUCTION_GOOGLE_CLIENT_ID="${{ secrets.PRODUCTION_GOOGLE_CLIENT_ID }}"
+            export PRODUCTION_GOOGLE_CLIENT_SECRET="${{ secrets.PRODUCTION_GOOGLE_CLIENT_SECRET }}"
+            export PRODUCTION_DATABASE_URL="${{ secrets.PRODUCTION_DATABASE_URL }}"
+            export PRODUCTION_ENCRYPTION_KEY="${{ secrets.PRODUCTION_ENCRYPTION_KEY }}"
+            export PRODUCTION_REDIS_PASSWORD="${{ secrets.PRODUCTION_REDIS_PASSWORD }}"
+            export PRODUCTION_SENTRY_DSN="${{ secrets.PRODUCTION_SENTRY_DSN }}"
+            export PRODUCTION_MIXPANEL_TOKEN="${{ secrets.PRODUCTION_MIXPANEL_TOKEN }}"
+            export PRODUCTION_GA_ID="${{ secrets.PRODUCTION_GA_ID }}"
+            export SLACK_WEBHOOK_URL="${{ secrets.SLACK_WEBHOOK_URL }}"
+            export NOTIFICATION_EMAIL="${{ secrets.NOTIFICATION_EMAIL }}"
+
+            # Create .env.production file
+            cat > .env.production << ENVFILE
+          NODE_ENV=production
+          NEXT_PUBLIC_ENVIRONMENT=production
+
+          # Supabase Configuration
+          PRODUCTION_SUPABASE_URL=${PRODUCTION_SUPABASE_URL}
+          PRODUCTION_SUPABASE_ANON_KEY=${PRODUCTION_SUPABASE_ANON_KEY}
+          PRODUCTION_SUPABASE_SERVICE_ROLE_KEY=${PRODUCTION_SUPABASE_SERVICE_ROLE_KEY}
+
+          # Mapbox Configuration
+          PRODUCTION_MAPBOX_TOKEN=${PRODUCTION_MAPBOX_TOKEN}
+
+          # Authentication
+          PRODUCTION_NEXTAUTH_SECRET=${PRODUCTION_NEXTAUTH_SECRET}
+          PRODUCTION_NEXTAUTH_URL=${PRODUCTION_NEXTAUTH_URL}
+          PRODUCTION_GOOGLE_CLIENT_ID=${PRODUCTION_GOOGLE_CLIENT_ID}
+          PRODUCTION_GOOGLE_CLIENT_SECRET=${PRODUCTION_GOOGLE_CLIENT_SECRET}
+
+          # Database
+          PRODUCTION_DATABASE_URL=${PRODUCTION_DATABASE_URL}
+          PRODUCTION_ENCRYPTION_KEY=${PRODUCTION_ENCRYPTION_KEY}
+          PRODUCTION_REDIS_PASSWORD=${PRODUCTION_REDIS_PASSWORD}
+
+          # Monitoring
+          PRODUCTION_SENTRY_DSN=${PRODUCTION_SENTRY_DSN}
+          PRODUCTION_MIXPANEL_TOKEN=${PRODUCTION_MIXPANEL_TOKEN}
+          PRODUCTION_GA_ID=${PRODUCTION_GA_ID}
+
+          # Notifications
+          SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
+          NOTIFICATION_EMAIL=${NOTIFICATION_EMAIL}
+          ENVFILE
+
+            # Make deployment script executable
+            chmod +x scripts/deploy-production.sh
+
+            # Run production deployment (this will prompt for confirmation)
+            echo "yes" | ./scripts/deploy-production.sh
+
+          EOF
+
+      - name: Verify Production Deployment
+        run: |
+          echo "🔍 Verifying production deployment..."
+          max_retries=20
+          retry_count=0
+
+          while [ $retry_count -lt $max_retries ]; do
+            if curl -f -s "${{ env.PRODUCTION_URL }}/api/health" > /dev/null; then
+              echo "✅ Production deployment is healthy"
+              break
+            else
+              echo "⏳ Waiting for production deployment... ($((retry_count + 1))/$max_retries)"
+              sleep 15
+              ((retry_count++))
+            fi
+          done
+
+          if [ $retry_count -eq $max_retries ]; then
+            echo "❌ Production deployment health check failed"
+            exit 1
+          fi
+
+  # Post-production validation
+  post-production-validation:
+    name: Post-production Validation
+    runs-on: ubuntu-latest
+    needs: deploy-production
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Comprehensive Production Tests
+        run: |
+          echo "🧪 Running comprehensive production validation..."
+
+          # Set production environment for tests
+          export NEXT_PUBLIC_ENVIRONMENT=production
+          export PLAYWRIGHT_BASE_URL=${{ env.PRODUCTION_URL }}
+
+          # Run critical test suites against production
+          npm run test:a11y:production
+          npm run test:security:production
+          npm run test:lighthouse:production
+
+      - name: Production Smoke Tests
+        run: |
+          echo "💨 Running production smoke tests..."
+
+          # API health check
+          curl -f "${{ env.PRODUCTION_URL }}/api/health"
+
+          # Categories endpoint
+          curl -f "${{ env.PRODUCTION_URL }}/api/categories"
+
+          # Homepage load test
+          curl -f -s "${{ env.PRODUCTION_URL }}" | grep -q "Rolly"
+
+          # SSL check
+          echo | openssl s_client -connect rolly.co.il:443 -servername rolly.co.il 2>/dev/null | openssl x509 -noout -dates
+
+      - name: Upload Production Test Results
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: production-validation-results
+          path: |
+            playwright-accessibility-report/
+            .lighthouseci/
+          retention-days: 30
+
+  # Production deployment notification
+  notify-production-deployment:
+    name: Notify Production Deployment
+    runs-on: ubuntu-latest
+    needs: [deploy-production, post-production-validation]
+    if: always()
+
+    steps:
+      - name: Notify Success
+        if: needs.deploy-production.result == 'success' && needs.post-production-validation.result == 'success'
+        uses: 8398a7/action-slack@v3
+        with:
+          status: success
+          text: |
+            🎉 PRODUCTION DEPLOYMENT SUCCESSFUL! 🎉
+
+            🚀 Rolly is now live!
+            🌐 URL: ${{ env.PRODUCTION_URL }}
+            📦 Release: ${{ github.event.inputs.release_tag || github.event.release.tag_name }}
+            📝 Commit: ${{ github.sha }}
+
+            ✅ All post-deployment validations passed
+            🔒 SSL certificate verified
+            ♿ Accessibility compliance confirmed
+            ⚡ Performance targets met
+            🔐 Security tests passed
+
+            🎯 Ready to help wheelchair users navigate Israel!
+          webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify Failure
+        if: needs.deploy-production.result == 'failure' || needs.post-production-validation.result == 'failure'
+        uses: 8398a7/action-slack@v3
+        with:
+          status: failure
+          text: |
+            🚨 PRODUCTION DEPLOYMENT FAILED! 🚨
+
+            Environment: Production
+            Release: ${{ github.event.inputs.release_tag || github.event.release.tag_name }}
+            Commit: ${{ github.sha }}
+
+            Deployment Status: ${{ needs.deploy-production.result }}
+            Validation Status: ${{ needs.post-production-validation.result }}
+
+            🔄 Automatic rollback may have been triggered
+            📋 Check logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # Tag successful production deployment
+  tag-production-deployment:
+    name: Tag Production Deployment
+    runs-on: ubuntu-latest
+    needs: [deploy-production, post-production-validation]
+    if: needs.deploy-production.result == 'success' && needs.post-production-validation.result == 'success'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create Production Deployment Tag
+        run: |
+          # Create a production deployment tag
+          release_tag="${{ github.event.inputs.release_tag || github.event.release.tag_name }}"
+          production_tag="production-$(date +%Y%m%d-%H%M%S)-${release_tag}"
+
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+
+          git tag -a "$production_tag" -m "Production deployment: $release_tag (${{ github.sha }})"
+          git push origin "$production_tag"
+
+          echo "✅ Created production deployment tag: $production_tag"
+
+      - name: Update Release Notes
+        run: |
+          echo "📝 Production deployment completed successfully"
+          echo "🚀 Live at: ${{ env.PRODUCTION_URL }}"
+          echo "🏷️ Tag: production-$(date +%Y%m%d-%H%M%S)-${{ github.event.inputs.release_tag || github.event.release.tag_name }}"

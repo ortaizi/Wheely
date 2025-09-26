@@ -1,0 +1,2938 @@
+{
+  "config": {
+    "configFile": "/Users/ortaizi/Desktop/Wheely/playwright.accessibility.config.ts",
+    "rootDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/Users/ortaizi/Desktop/Wheely/tests/accessibility/global-setup.ts",
+    "globalTeardown": "/Users/ortaizi/Desktop/Wheely/tests/accessibility/global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-accessibility-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "accessibility-results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-desktop-chrome",
+        "name": "accessibility-desktop-chrome",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-desktop-firefox",
+        "name": "accessibility-desktop-firefox",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-mobile-chrome",
+        "name": "accessibility-mobile-chrome",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-mobile-safari",
+        "name": "accessibility-mobile-safari",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-rtl-chrome",
+        "name": "accessibility-rtl-chrome",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-high-contrast",
+        "name": "accessibility-high-contrast",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-reduced-motion",
+        "name": "accessibility-reduced-motion",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-zoom-150",
+        "name": "accessibility-zoom-150",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/ortaizi/Desktop/Wheely/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "accessibility-small-screen",
+        "name": "accessibility-small-screen",
+        "testDir": "/Users/ortaizi/Desktop/Wheely/tests/accessibility",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.0",
+    "workers": 5,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "wcag.test.ts",
+      "file": "wcag.test.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WCAG 2.1 AA Compliance",
+          "file": "wcag.test.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-61d2e9cc17c0bd50b8e8",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-3811fe57bfc148f187c3",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-ccd52c408cfc4086f09b",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-53fd0f45285458db6cdd",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e9bfd200c892e453171e",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e64a255217bac30a71b8",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-2514437724afd36cae45",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e4ebcf2411b861730967",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-910bd436129d00e8877c",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-84a54db921bb359cd196",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-b069913ab345eb2201de",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-9b52196fd9b4b6aaaaec",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c05ff2cc4257d4515f5e",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-6d0c68d13400794cb28e",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-d965e90840f11c7367c7",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-eee71a84ded91eb86ac3",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-efa3ad4ec53cc9b5c6c2",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-bf030d1bbf232624b559",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c4552603d6e45aa712e3",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-28a9db3e5e5b37ca3247",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-60b36b2365348162d85c",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-17ecec0ea3ddeaa7019c",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-7338c7bee6e0a8dcc96d",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-9eef5e275819cd919371",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-ee21ac066bba3e646063",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-5c9298ebdc90d01e911d",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-96d29a89e9702fb2c1e3",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1171618bc502cfe8e254",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-4bfb7093a768c6ce48db",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1550a19795a03be847da",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-7edb59d6e45bdde0ef76",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e773ca16f44d8e94374f",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-66e2b682ccb8deb70b8d",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-b9ffe515b0be3d859e46",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-36826bb24b3982f2a52a",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-fd53be7edd155cdd7b72",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-bfbbedb05e276619f8c0",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c6c226647f9bb760f665",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-9299129f87fc5ec87473",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c9ee250b54aebeed8903",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Homepage accessibility audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-6c10435f0d7c3ad8accc",
+              "file": "wcag.test.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "Map interface accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-75a72c80038495ea0223",
+              "file": "wcag.test.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "Place details accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c70dff29c900d7b1a3e6",
+              "file": "wcag.test.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Report submission form accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-67227106f0bf17ed8935",
+              "file": "wcag.test.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "Navigation accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1ea555ac142eaf518c67",
+              "file": "wcag.test.ts",
+              "line": 84,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "Color Contrast Compliance",
+          "file": "wcag.test.ts",
+          "line": 99,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-9c0e2ef8eea7c0cded59",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-30a8c8588e1577cff8da",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-bcdfb02cb21a75bf2ac8",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-f72774b7df57c0c747e1",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-b1d1c19ff7555dc861cd",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-cfdc8349f3906a9a94a7",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-291928ba6a53ef5f0ef8",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-3c7dcb7d99466f4adc98",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-318829455e486d06ceda",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-fac7ffc93549f57b51ff",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-3c220b05a38c21ba2986",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-319fe6c1e7cecb4ef964",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c9075d85eda63593799e",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1a919b525f3a86390012",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c3a68127d94e01c45922",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1c47a50a797cec9279b5",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            },
+            {
+              "title": "Accessibility status indicators meet contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-a444f22c1c13f715d553",
+              "file": "wcag.test.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "Text content meets contrast requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1014ccb162b2f166a473",
+              "file": "wcag.test.ts",
+              "line": 113,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "Keyboard Navigation",
+          "file": "wcag.test.ts",
+          "line": 124,
+          "column": 6,
+          "specs": [
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-6f0933207722d533da60",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-d41118463b230e0a6ecc",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-d86db493d827bc602336",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-ecc1968a42ff283e79dd",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-c534bb727448f9d3382a",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-84f9dd74b5148bb1ec87",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-f4c6998877174cb0601a",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e286246a9596e05ce2d3",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e34be3e2842bbde5c18d",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-e88b40bc64bf1a75d5d9",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-b477dc0d193290dd4792",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-0d6d0eba2a761c59048b",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-4b8e783aa978cc5fe012",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-fc7a049de7171bee7b96",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-8b4d9d401f0bb399f16d",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-81fa5586b7acbf936e59",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-3c727ef2a8f730a4865f",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-12044b7296be9aeb26cf",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-14bd12932ee7b3e0583d",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-216c1dcb7149f1f577b1",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-0e4bd47394c805d380b8",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-b08160f9abbd265fab57",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-58b1080415ccc110ec22",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-8454069187e2e5a03b06",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-ca92c4365e7127cc905c",
+              "file": "wcag.test.ts",
+              "line": 125,
+              "column": 7
+            },
+            {
+              "title": "Map controls are keyboard accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1faa6c010384b170914c",
+              "file": "wcag.test.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "Skip links are present and functional",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-6919b1d01d31947f7327",
+              "file": "wcag.test.ts",
+              "line": 155,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "Screen Reader Compatibility",
+          "file": "wcag.test.ts",
+          "line": 169,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-cc1fb40faf27a2acab4d",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-eb9b12dd601dfc7b5f5c",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-92dcaa2ae5e14c6db877",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-ae9006cee190ed90f6b5",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-68dcc0def958c35ae182",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-d921bbd2e12d741d776c",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-2b85579e97650ecdc82a",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-04b8892ba97fd6a1cc21",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-bc3392bae2865fcbf167",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-054ad974e90820397808",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-33f393b27e7d75a43115",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-00182994cff064199f04",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-315c7563d29dabbc3ccc",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-48eb0f705c4283a0713e",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-d0dd37396b39e4c51651",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-98f6ddf6e8cc100faef4",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-6ec9cf6744d04839629f",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-34528f6f992958cc00df",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-79769fe7280db4651b5a",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-5687155a9329a317e503",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1e4b766d61a3534e30af",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-fd31091e6e02c4d39981",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-21ed560306da6e3770f4",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-fd434e4dd2989d7276b9",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            },
+            {
+              "title": "ARIA labels and roles are properly implemented",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-84ac9735dc482df0af8c",
+              "file": "wcag.test.ts",
+              "line": 170,
+              "column": 7
+            },
+            {
+              "title": "Image alt text is descriptive and meaningful",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-5b4f190066f64d3ff6dc",
+              "file": "wcag.test.ts",
+              "line": 180,
+              "column": 7
+            },
+            {
+              "title": "Hebrew content is properly marked for screen readers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-a92216160ccc411396d3",
+              "file": "wcag.test.ts",
+              "line": 202,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "Touch Target Size Compliance",
+          "file": "wcag.test.ts",
+          "line": 213,
+          "column": 6,
+          "specs": [
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-2a14cfd460e1df53fb2e",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-chrome",
+                  "projectName": "accessibility-desktop-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-2c454019764380564266",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-2c4cafffa6c26b0eb987",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-desktop-firefox",
+                  "projectName": "accessibility-desktop-firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-7d84f88f0df43323ecc8",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-20551f01cf65c7c1cc6e",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-chrome",
+                  "projectName": "accessibility-mobile-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-a41b125d13a8b1b02103",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-383423cfbd2eee78042a",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-mobile-safari",
+                  "projectName": "accessibility-mobile-safari",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-727259cb0b9f48ad14fb",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-6b44aa410ea9593a7de5",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-rtl-chrome",
+                  "projectName": "accessibility-rtl-chrome",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-a4203a6451f2e9230f0f",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-1a25cde621a530b335fb",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-high-contrast",
+                  "projectName": "accessibility-high-contrast",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-61b6018b2ea99a8a2039",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-61ac7b00ed8129989417",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-reduced-motion",
+                  "projectName": "accessibility-reduced-motion",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-198b50a621a2864a7758",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-3fb8b566154bafb97e5c",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-zoom-150",
+                  "projectName": "accessibility-zoom-150",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-4ab135878d4038d52515",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "All interactive elements meet 48x48px minimum size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-f9b6fbb89cc400a90552",
+              "file": "wcag.test.ts",
+              "line": 214,
+              "column": 7
+            },
+            {
+              "title": "Map markers meet touch target requirements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "accessibility-small-screen",
+                  "projectName": "accessibility-small-screen",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b7ec27893f2b4ac9f431-0f8868cc0b0e564cb337",
+              "file": "wcag.test.ts",
+              "line": 237,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-09-22T01:43:07.226Z",
+    "duration": 80.43700000000001,
+    "expected": 0,
+    "skipped": 135,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

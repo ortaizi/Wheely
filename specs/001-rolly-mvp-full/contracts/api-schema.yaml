@@ -1,0 +1,585 @@
+openapi: 3.0.3
+info:
+  title: Rolly MVP API
+  description: Wheelchair accessibility platform API for community-driven place reporting
+  version: 1.0.0
+  contact:
+    name: Rolly Development Team
+    email: dev@rolly.co.il
+
+servers:
+  - url: https://api.rolly.co.il/v1
+    description: Production server
+  - url: http://localhost:3000/api
+    description: Development server
+
+security:
+  - bearerAuth: []
+
+paths:
+  /places:
+    get:
+      summary: Get nearby places with accessibility information
+      description: Retrieve places within specified radius with accessibility status and confidence scores
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema:
+            type: number
+            format: double
+            minimum: -90
+            maximum: 90
+          description: Latitude coordinate
+        - name: lng
+          in: query
+          required: true
+          schema:
+            type: number
+            format: double
+            minimum: -180
+            maximum: 180
+          description: Longitude coordinate
+        - name: radius
+          in: query
+          schema:
+            type: integer
+            minimum: 100
+            maximum: 10000
+            default: 1000
+          description: Search radius in meters
+        - name: accessibility_filter
+          in: query
+          schema:
+            type: string
+            enum: [accessible, partial, not_accessible]
+          description: Filter by accessibility status
+        - name: category_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by place category
+      responses:
+        '200':
+          description: List of nearby places
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Place'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '400':
+          description: Invalid coordinates or parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /places/{placeId}:
+    get:
+      summary: Get detailed place information
+      description: Retrieve comprehensive place details including recent reports and photos
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Unique place identifier
+      responses:
+        '200':
+          description: Detailed place information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/PlaceDetail'
+        '404':
+          description: Place not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /reports:
+    post:
+      summary: Submit accessibility report
+      description: Create new accessibility report for a place with optional photo upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportSubmission'
+      responses:
+        '201':
+          description: Report successfully created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Report'
+                  message:
+                    type: string
+                    example: "תודה! הדיווח שלך עוזר לקהילה"
+        '400':
+          description: Invalid report data or validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit exceeded (one report per place per day)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /reports/{reportId}/photos:
+    post:
+      summary: Upload photo for report
+      description: Upload accessibility photo with secure filename generation
+      parameters:
+        - name: reportId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+                  description: Photo file (JPEG/PNG, max 5MB)
+                alt_text_he:
+                  type: string
+                  maxLength: 200
+                  description: Hebrew alt text for accessibility
+                alt_text_en:
+                  type: string
+                  maxLength: 200
+                  description: English alt text for accessibility
+              required:
+                - photo
+                - alt_text_he
+                - alt_text_en
+      responses:
+        '201':
+          description: Photo uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Photo'
+        '400':
+          description: Invalid file format or size
+        '413':
+          description: File too large (>5MB)
+
+  /categories:
+    get:
+      summary: Get place categories
+      description: Retrieve all available place categories with Hebrew/English names
+      responses:
+        '200':
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+
+  /user/profile:
+    get:
+      summary: Get user profile
+      description: Retrieve current user's profile and trust score information
+      responses:
+        '200':
+          description: User profile data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/UserProfile'
+
+  /realtime/places:
+    get:
+      summary: Real-time place updates subscription endpoint
+      description: WebSocket endpoint for receiving real-time place accessibility updates
+      responses:
+        '101':
+          description: WebSocket connection established
+        '400':
+          description: Invalid subscription parameters
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Place:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique place identifier
+        name:
+          type: string
+          description: Place name in Hebrew
+        address:
+          type: string
+          description: Full address
+        location:
+          $ref: '#/components/schemas/Coordinates'
+        current_accessibility_status:
+          type: string
+          enum: [accessible, partial, not_accessible]
+          description: Current accessibility status
+        confidence_score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Confidence in current status (0-1)
+        category:
+          $ref: '#/components/schemas/Category'
+        distance:
+          type: number
+          format: float
+          description: Distance from query point in meters
+        updated_at:
+          type: string
+          format: date-time
+          description: Last update timestamp
+      required:
+        - id
+        - name
+        - location
+        - current_accessibility_status
+        - confidence_score
+
+    PlaceDetail:
+      allOf:
+        - $ref: '#/components/schemas/Place'
+        - type: object
+          properties:
+            recent_reports:
+              type: array
+              items:
+                $ref: '#/components/schemas/Report'
+              maxItems: 10
+              description: Most recent accessibility reports
+            photos:
+              type: array
+              items:
+                $ref: '#/components/schemas/Photo'
+              maxItems: 20
+              description: Accessibility photos
+            accessibility_features:
+              $ref: '#/components/schemas/AccessibilityFeatures'
+
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        place_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [accessible, partial, not_accessible]
+        note:
+          type: string
+          maxLength: 500
+          description: Optional user note
+        photo_url:
+          type: string
+          format: uri
+          description: URL to uploaded photo
+        created_at:
+          type: string
+          format: date-time
+        is_verified:
+          type: boolean
+          description: Official verification flag
+        trust_badge:
+          type: string
+          enum: [community, verified]
+          description: Trust level indicator
+      required:
+        - id
+        - place_id
+        - user_id
+        - status
+        - created_at
+
+    ReportSubmission:
+      type: object
+      properties:
+        place_id:
+          type: string
+          format: uuid
+          description: Target place identifier
+        status:
+          type: string
+          enum: [accessible, partial, not_accessible]
+          description: Accessibility status
+        note:
+          type: string
+          maxLength: 500
+          description: Optional descriptive note
+        accessibility_features:
+          $ref: '#/components/schemas/AccessibilityFeatures'
+      required:
+        - place_id
+        - status
+
+    Photo:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        report_id:
+          type: string
+          format: uuid
+        storage_path:
+          type: string
+          description: Secure storage path
+        alt_text_he:
+          type: string
+          description: Hebrew alt text
+        alt_text_en:
+          type: string
+          description: English alt text
+        created_at:
+          type: string
+          format: date-time
+        file_size:
+          type: integer
+          description: File size in bytes
+        thumbnail_url:
+          type: string
+          format: uri
+          description: Optimized thumbnail URL
+      required:
+        - id
+        - alt_text_he
+        - alt_text_en
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name_he:
+          type: string
+          description: Hebrew category name
+        name_en:
+          type: string
+          description: English category name
+        icon:
+          type: string
+          description: Icon identifier
+        color:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+          description: Hex color code
+      required:
+        - id
+        - name_he
+        - name_en
+        - icon
+        - color
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        created_at:
+          type: string
+          format: date-time
+        trust_score:
+          type: number
+          format: float
+          minimum: 0.1
+          maximum: 3.0
+          description: User trust score (display only)
+        report_count:
+          type: integer
+          minimum: 0
+          description: Total reports submitted
+        verified:
+          type: boolean
+          description: Official verification status
+        trust_badge:
+          type: string
+          enum: [new, experienced, verified]
+          description: Trust level display
+      required:
+        - id
+        - email
+        - trust_score
+        - report_count
+
+    AccessibilityFeatures:
+      type: object
+      properties:
+        entrance_accessible:
+          type: boolean
+          description: Wheelchair accessible entrance
+        toilet_accessible:
+          type: boolean
+          description: Accessible toilet available
+        parking_accessible:
+          type: boolean
+          description: Accessible parking available
+        elevator_available:
+          type: boolean
+          description: Elevator access available
+        ramp_available:
+          type: boolean
+          description: Ramp access available
+        braille_signage:
+          type: boolean
+          description: Braille signage available
+        audio_assistance:
+          type: boolean
+          description: Audio assistance available
+
+    Coordinates:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+          minimum: -90
+          maximum: 90
+          description: Latitude
+        lng:
+          type: number
+          format: double
+          minimum: -180
+          maximum: 180
+          description: Longitude
+      required:
+        - lat
+        - lng
+
+    PaginationMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of results
+        page:
+          type: integer
+          description: Current page number
+        per_page:
+          type: integer
+          description: Results per page
+        has_more:
+          type: boolean
+          description: More results available
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              description: Error code
+            message:
+              type: string
+              description: Human-readable error message
+            details:
+              type: object
+              description: Additional error details
+          required:
+            - code
+            - message
+      required:
+        - error
+
+# Real-time Events Schema
+x-realtime-events:
+  place_updated:
+    description: Place accessibility status changed
+    payload:
+      type: object
+      properties:
+        place_id:
+          type: string
+          format: uuid
+        old_status:
+          type: string
+          enum: [accessible, partial, not_accessible]
+        new_status:
+          type: string
+          enum: [accessible, partial, not_accessible]
+        confidence_score:
+          type: number
+          format: float
+        updated_at:
+          type: string
+          format: date-time
+
+  new_report:
+    description: New accessibility report submitted
+    payload:
+      type: object
+      properties:
+        report_id:
+          type: string
+          format: uuid
+        place_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [accessible, partial, not_accessible]
+        created_at:
+          type: string
+          format: date-time

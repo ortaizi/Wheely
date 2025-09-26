@@ -1,0 +1,112 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+test-results/
+playwright-report/
+/playwright/.auth
+playwright-accessibility-report/
+
+# Next.js
+.next/
+out/
+
+# Production
+/build
+/dist
+
+# Environment files
+.env
+.env*.local
+.env.production
+.env.staging
+
+# Vercel
+.vercel
+
+# PWA files
+/public/sw.js
+/public/sw.js.map
+/public/workbox-*.js
+/public/workbox-*.js.map
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# ESLint
+.eslintcache
+
+# Styling
+*.css.map
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Cache directories
+.cache/
+.parcel-cache/
+.nuxt/
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+
+# Temporary files
+.tmp/
+.temp/
+
+# Browser automation screenshots
+.playwright-mcp/
+
+# Tailwind CSS
+.tailwindcss-cache
+
+# Sentry
+.sentryclirc
+
+# Size Limit
+.size-limit.json
+
+# Bundle analyzer
+.bundle-analyzer/
+
+# Lighthouse CI
+.lighthouseci/
+
+# Monitoring exports
+monitoring-exports/
